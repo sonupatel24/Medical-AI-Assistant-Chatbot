@@ -1,118 +1,112 @@
 
-# Build-a-Complete-Medical---Chatboat-with-LLMs-Langchain-Pinecone-Flask-AWS
+# Medical Web Chatbot
 
+A Flask-based medical chatbot that can extract information directly from web URLs and provide medical assistance using Google's Gemini AI.
 
-Clone the repo 
+## Features
 
-````bash
-git clonehttps://github.com/sonupatel24/Build-a-Complete-Medical---Chatboat-with-LLMs-Langchain-Pinecone-Flask-AWS.git
- ````
+- **Web Data Extraction**: Extract medical information directly from any URL
+- **Medical Search**: Search across multiple medical websites for information
+- **AI-Powered Responses**: Uses Google Gemini 2.5 Flash for intelligent medical responses
+- **Multiple Extraction Methods**: Supports requests, Selenium, and newspaper3k for different types of websites
+- **Modern Web Interface**: Clean, responsive UI with tabbed interface
 
+## Prerequisites
 
- ### step 1 : create a conda envirement 
+- Python 3.8+
+- Google Gemini API key
+- Chrome browser (for Selenium functionality)
 
- ````bash
- conda create -n medibot python=3.10 -y
- ````
+## Installation
 
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd Drug_Chatbot
+```
 
- ````bash
- conda activate medibot
- ````
-
-
- # step 2 install the requirements
-
-````bash
+2. Install dependencies:
+```bash
 pip install -r requirements.txt
 ```
 
-#3. Create a .env file in the root directory and add your Pinecone & openai credentials as follows:
-PINECONE_API_KEY = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-GOOGLE_API_KEY = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+3. Create a `.env` file in the root directory:
+```env
+GOOGLE_API_KEY=your_gemini_api_key_here
+```
 
-# 4. run the following command to store embeddings to pinecone
-python store_index.py
+## Usage
 
-# Finally run the following command
+1. Start the application:
+```bash
 python app.py
-Now,
+```
 
-open up localhost:
-Techstack Used:
+2. Open your browser and navigate to `http://localhost:8080`
 
-# techstack used
+3. Use the three main features:
 
+### Chat Tab
+- Ask general medical questions
+- Get AI-powered responses based on medical knowledge
 
-Python
-LangChain
-Flask
-GEMINI
-Pinecone
+### Extract from URL Tab
+- Paste any medical website URL
+- Optionally ask a specific question about the content
+- Get extracted content and AI analysis
 
-# AWS-CICD-Deployment-with-Github-Actions
-1. Login to AWS console.
-2. Create IAM user for deployment
+### Medical Search Tab
+- Search for medical topics across multiple sources
+- Get results from reliable medical websites
+- Receive AI-generated summaries
 
-#with specific access
+## API Endpoints
 
-1. EC2 access : It is virtual machine
+- `GET /` - Main chat interface
+- `POST /extract_url` - Extract content from URL
+- `POST /search_medical` - Search medical information
+- `POST /chat` - General medical chat
+- `GET /health` - Health check
 
-2. ECR: Elastic Container registry to save your docker image in aws
+## Web Extraction Methods
 
+The chatbot uses multiple extraction methods to handle different types of websites:
 
-#Description: About the deployment
+1. **Newspaper3k**: Best for news articles and blog posts
+2. **Requests + BeautifulSoup**: Fast extraction for static websites
+3. **Selenium**: Handles JavaScript-heavy websites
 
-1. Build docker image of the source code
+## Supported Medical Sources
 
-2. Push your docker image to ECR
+The search functionality includes:
+- Mayo Clinic
+- WebMD
+- MedlinePlus
+- NHS UK
+- CDC
 
-3. Launch Your EC2 
+## Configuration
 
-4. Pull Your image from ECR in EC2
+You can modify the following in `src/helpers.py`:
+- Medical website sources
+- Extraction timeouts
+- WebDriver options
+- Content length limits
 
-5. Lauch your docker image in EC2
+## Troubleshooting
 
-#Policy:
+- **Chrome Driver Issues**: The app automatically downloads ChromeDriver using webdriver-manager
+- **API Key Errors**: Ensure your Google Gemini API key is correctly set in the `.env` file
+- **Extraction Failures**: Some websites may block automated access; try different extraction methods
 
-1. AmazonEC2ContainerRegistryFullAccess
+## Security Notes
 
-2. AmazonEC2FullAccess
+- Always validate URLs before extraction
+- Be cautious with user-provided URLs
+- Consider implementing rate limiting for production use
 
+## License
 
-# 3 Create ECR repo to store/save docker image
-- Save the URI: 315865595366.dkr.ecr.us-east-1.amazonaws.com/medicalbot
-
-# 4.Create EC2 machine (Ubuntu)
-5. Open EC2 and Install docker in EC2 Machine:
-
-#optinal
-
-sudo apt-get update -y
-
-sudo apt-get upgrade
-
-#5. required
-
-curl -fsSL https://get.docker.com -o get-docker.sh
-
-sudo sh get-docker.sh
-
-sudo usermod -aG docker ubuntu
-
-newgrp docker
-
-
-# 6. Configure EC2 as self-hosted runner:
-setting>actions>runner>new self hosted runner> choose os> then run command one by one
-
-
-# 7. Setup github secrets:
-AWS_ACCESS_KEY_ID
-AWS_SECRET_ACCESS_KEY
-AWS_DEFAULT_REGION
-ECR_REPO
-PINECONE_API_KEY
-OPENAI_API_KEY
+This project is licensed under the MIT License - see the LICENSE file for details.
 
 

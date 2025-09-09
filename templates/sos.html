@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Assistance</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a2e;
+            color: #e4e6ea;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-button {
+          position: absolute;
+          top: -10px;
+          right: -490px;  /* Changed from left: 0 */
+          background: linear-gradient(135deg, #667eea, #764ba2);
+          color: white;
+          border: none;
+          padding: 12px 16px;
+          border-radius: 8px;
+          cursor: pointer;
+          font-weight: 500;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          transition: all 0.3s ease;
+      }
+
+        .back-button:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            transform: translateY(-1px);
+        }
+
+        .chat-with-us {
+          position: fixed;
+          bottom: 20px;
+          right: 20px;  /* Changed from left: 20px */
+          background: linear-gradient(135deg, #667eea, #764ba2);
+          color: white;
+          border: none;
+          padding: 12px 16px;
+          border-radius: 25px;
+          cursor: pointer;
+          font-weight: 500;
+          box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+          transition: all 0.3s ease;
+          z-index: 1000;
+        }
+
+        .chat-with-us:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            transform: scale(1.05);
+        }
+
+        .alert {
+            color: #ef4444;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 40px 0 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .instruction {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #94a3b8;
+        }
+
+        .emergency-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            border: 2px solid #ef4444;
+            border-radius: 12px;
+            background: rgba(239, 68, 68, 0.1);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .emergency-btn:hover {
+            background: #ef4444;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .emergency-btn i {
+            font-size: 18px;
+            width: 20px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(6px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #16213e;
+            border: 1px solid #2d3748;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .modal-title {
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: white;
+            background: #374151;
+        }
+
+        .option-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            transform: translateY(-2px);
+        }
+
+        /* Video Modal */
+        .video-modal-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            padding: 20px;
+            margin-top: -50px;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .emergency-video {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .video-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .video-btn:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        /* Steps Modal */
+        .steps-modal-content {
+            max-width: 600px;
+            width: 95%;
+            max-height: 80vh;
+            overflow-y: auto;
+            background: white;
+            color: #1a1a2e;
+        }
+
+        .steps-content {
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .steps-content h1, .steps-content h2, .steps-content h3 {
+            color: #ef4444;
+            margin: 15px 0 10px 0;
+        }
+
+        .steps-content p {
+            margin: 10px 0;
+        }
+
+        .steps-content ul, .steps-content ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .steps-content li {
+            margin: 5px 0;
+        }
+
+        .steps-content strong {
+            font-weight: bold;
+            color: #ef4444;
+        }
+
+        /* Chat Modal */
+        .chat-modal {
+          display: none;  /* Add this line */
+          position: fixed;
+          bottom: 90px;
+          right: 20px;  /* Changed from left: 20px */
+          width: 350px;
+          height: 500px;
+          background: #16213e;
+          border: 1px solid #2d3748;
+          border-radius: 16px;
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+          z-index: 1500;
+          /* Remove the duplicate display: flex; line */
+          flex-direction: column;
+        }
+
+        .chat-modal.active {
+            display: flex;
+        }
+
+        .chat-header {
+            padding: 15px;
+            border-bottom: 1px solid #2d3748;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .chat-title {
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 20px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 10px;
+            max-width: 85%;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .chat-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .bot-avatar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .user-avatar {
+            background: #4a9eff;
+            color: white;
+        }
+
+        .message-content {
+            background: #2d3748;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .user .message-content {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid #2d3748;
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: #2d3748;
+            border: 1px solid #4a5568;
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: #e4e6ea;
+            font-size: 14px;
+            resize: none;
+            min-height: 32px;
+            max-height: 80px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .chat-voice-btn, .chat-send-btn {
+            background: #374151;
+            border: 1px solid #4b5563;
+            color: #e4e6ea;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            min-width: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: #667eea;
+        }
+
+        .chat-voice-btn:hover, .chat-send-btn:hover {
+            background: #4b5563;
+        }
+
+        .chat-send-btn:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        .chat-voice-btn.recording {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            animation: pulse 1s infinite;
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 3px;
+            padding: 8px 12px;
+        }
+
+        .loading-dot {
+            width: 6px;
+            height: 6px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: loading-bounce 1.4s ease-in-out infinite;
+        }
+
+        .loading-dot:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes loading-bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .chat-modal {
+                width: calc(100% - 40px);
+                left: 20px;
+                right: 20px;
+            }
+
+            .modal-content, .video-modal-content, .steps-modal-content {
+                width: 95%;
+                margin: 20px;
+            }
+            .video-modal-content {
+                max-width: 95vw;
+                padding: 15px;
+            }
+
+            .emergency-video {
+                max-width: 100%;
+            }
+        }
+
+        /* Scrollbar styling */
+        .chat-messages::-webkit-scrollbar, .steps-modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track, .steps-modal-content::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb, .steps-modal-content::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 3px;
+        }
+
+        /* Error message styling */
+        .video-error {
+            background: #ef4444;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <button class="back-button" onclick="window.location.href='/'">
+            <i class="fas fa-arrow-left"></i>
+            Back to Chat
+        </button>
+
+        <div class="alert">
+            <i class="fas fa-exclamation-triangle"></i>
+            Emergency Assistance Activated
+        </div>
+
+        <div class="instruction">Please select the type of emergency:</div>
+
+        <button class="emergency-btn" data-emergency="cardiac">
+            <i class="fas fa-heartbeat"></i>
+            1. Cardiac Arrest / CPR
+        </button>
+
+        <button class="emergency-btn" data-emergency="choking">
+            <i class="fas fa-hand-paper"></i>
+            2. Choking
+        </button>
+
+        <button class="emergency-btn" data-emergency="bleeding">
+            <i class="fas fa-tint"></i>
+            3. Severe Bleeding
+        </button>
+
+        <button class="emergency-btn" data-emergency="snake">
+            <i class="fas fa-bug"></i>
+            4. Snake Bite
+        </button>
+
+        <button class="emergency-btn" data-emergency="burns">
+            <i class="fas fa-fire"></i>
+            5. Burns
+        </button>
+
+        <button class="emergency-btn" data-emergency="fractures">
+            <i class="fas fa-bone"></i>
+            6. Fractures / Injuries
+        </button>
+    </div>
+
+    <!-- Chat with us button -->
+    <button class="chat-with-us" id="chatToggle">
+        <i class="fas fa-comments"></i> Chat with us
+    </button>
+
+    <!-- Emergency Options Modal -->
+    <div class="modal" id="emergencyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="emergencyTitle">Emergency Options</h3>
+                <button class="close-modal" onclick="closeEmergencyModal()">×</button>
+            </div>
+            <div class="option-buttons">
+                <button class="option-btn" onclick="watchVideo()">
+                    <i class="fas fa-play-circle"></i>
+                    Watch Video
+                </button>
+                <button class="option-btn" onclick="readSteps()">
+                    <i class="fas fa-list"></i>
+                    Read Steps
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content video-modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="videoTitle">Emergency Video</h3>
+                <button class="close-modal" onclick="closeVideoModal()">×</button>
+            </div>
+            <div id="videoContainer">
+                <video class="emergency-video" id="emergencyVideo" controls>
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div id="videoError" class="video-error" style="display: none;">
+                    Video could not be loaded. Please check if the file exists.
+                </div>
+            </div>
+            <div class="video-controls">
+                <button class="video-btn" onclick="readSteps()">
+                    <i class="fas fa-list"></i>
+                    Read Instructions Instead
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Steps Modal -->
+    <div class="modal" id="stepsModal">
+        <div class="modal-content steps-modal-content">
+            <div class="modal-header" style="background: #ef4444; color: white; margin: -30px -30px 20px -30px; padding: 20px 30px;">
+                <h3 class="modal-title" id="stepsTitle" style="color: white;">Emergency Steps</h3>
+                <button class="close-modal" onclick="closeStepsModal()" style="color: white;">×</button>
+            </div>
+            <div class="steps-content" id="stepsContent">
+                <!-- Steps content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="chat-modal" id="chatModal">
+        <div class="chat-header">
+            <div class="chat-title">
+                <i class="fas fa-user-md"></i>
+                Medical Assistant
+            </div>
+            <button class="chat-close" onclick="closeChatModal()">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message">
+                <div class="chat-avatar bot-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="message-content">
+                    Hello! I'm here to help with any medical questions you have. How can I assist you?
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <textarea class="chat-input" id="chatInput" placeholder="Ask me anything..." rows="1"></textarea>
+            <button class="chat-voice-btn" id="chatVoiceBtn">
+                <i class="fas fa-microphone"></i>
+            </button>
+            <button class="chat-send-btn" id="chatSendBtn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Emergency data
+        const emergencyData = {
+            cardiac: {
+                title: "Cardiac Arrest / CPR",
+                video: "/static/cardiac.mp4",
+                steps: `
+                    <h1>Cardiac Arrest (CPR) - Step by Step</h1>
+                    <p><strong>Time is critical! Every second counts in cardiac arrest.</strong></p>
+                    <p><strong>Disclaimer: </strong>This is basic first-aid guidance only. Always seek professional medical help.</p>
+
+                    <h2>Step 1: Ensure Safety</h2>
+                    <ul><li>Make sure the area is safe before helping.</li></ul>
+
+                    <h2>Step 2: Check Responsiveness</h2>
+                    <ul>
+                        <li>Tap the person's shoulders firmly</li>
+                        <li>Shout "Are you okay?" loudly</li>
+                        <li>Look for normal breathing for no more than 10 seconds by:</li>
+                        <ul>
+                          <li>Look at the chest for movement</li>
+                          <li>Listen closely for breath sounds</li>
+                          <li>Feel for air movement on your cheek</li>
+                        </ul>
+                    </ul>
+
+                    <h2>Step 3: Call for Help</h2>
+                    <ul>
+                        <li>Shout for help and ask someone to call 108 right away</li>
+                        <li>Have someone grab an AED (a device to shock the heart) if available</li>
+                        <li>If you're alone, call 108 yourself and use speakerphone</li>
+                    </ul>
+
+                    <h2>Step 4: Position the Person</h2>
+                    <ul>
+                        <li>Place the person on a firm, flat surface like the ground</li>
+                        <li>Tilt their head back gently and lift the chin to open the airway</li>
+                        <li>Kneel beside their chest at a comfortable angle</li>
+                    </ul>
+
+                    <h2>Step 5: Hand Placement</h2>
+                    <ul>
+                        <li>Place heel of one hand on center of chest (lower half of breastbone)</li>
+                        <li>Place other hand on top, interlacing fingers</li>
+                        <li>Keep arms straight, shoulders directly over hands</li>
+                    </ul>
+
+                    <h2>Step 6: Perform CPR</h2>
+                    <ul>
+                        <li><strong>Push hard and fast</strong> about 5–6 cm deep.</li>
+                        <li>Compress at rate of 100-120 per minute</li>
+                        <li>Allow complete chest recoil between compressions</li>
+                        <li>Count aloud: "1-and-2-and-3..."</li>
+                        <li>Continue until emergency help arrives or you’re too tired to go on</li>
+                    </ul>
+
+                    <h2>Step 7: Provide Rescue Breaths or Hands-Only CPR</h2>
+                    <ul>
+                      <li>If trained, give rescue breaths:</li>
+                        <ul>
+                          <li>After 30 compressions, tilt the head back, lift the chin, pinch the nose, and give 2 breaths (chest should rise)</li>
+                          <li>Then return to compressions</li>
+                        </ul>
+                      <li>If untrained, do hands-only CPR:</li>
+                        <ul>
+                          <li>Keep giving chest compressions without stopping for breaths</li>
+                        </ul>
+                    </ul>
+                    <p><strong>Remember: </strong>Don't be afraid to break ribs - it's better than the alternative. Don't stop CPR until professionals arrive OR You are too exhausted to continue.</p>
+                `
+            },
+            choking: {
+                title: "Choking",
+                video: "/static/choking.mp4",
+                steps: `
+                    <h1>Choking - Step by Step</h1>
+                    <p><strong>Act quickly! Choking can be fatal within minutes.</strong></p>
+                    <p><strong>Disclaimer: </strong>Basic first-aid guidance only. Always seek professional medical help.</p>
+
+                    <h2>Step 1: Encourage Coughing</h2>
+                    <ul>
+                        <li>Encourage the person to cough if they can</li>
+                        <li>Coughing can often clear the obstruction</li>
+                    </ul>
+
+                    <h2>Step 2: Identify Severe Choking</h2>
+                    <ul>
+                        <li>If the person cannot breathe, speak, or is turning blue, prepare to give abdominal thrusts (Heimlich maneuver)</li>
+                    </ul>
+
+                    <h2>Step 3: Position for Thrusts</h2>
+                    <ul>
+                        <li>Stand behind the person and wrap your arms around their waist</li>
+                    </ul>
+                    <h2>Step 4: Hand Placement</h2>
+                    <ul>
+                        <li>Make a fist with one hand and place it just above the navel</li>
+                    </ul>
+                    <h2>Step 5: Perform Thrusts</h2>
+                    <ul>
+                        <li>Grasp your fist with the other hand and perform quick, upward thrusts into the abdomen</li>
+                        <li>Repeat until the object is expelled</li>
+                    </ul>
+
+                    <h2>Step 6: If Person Becomes Unconscious</h2>
+                    <ul>
+                        <li>Carefully lower them to the ground</li>
+                        <li>Begin CPR immediately (see CPR steps click here)</li>
+                    </ul>
+
+                    <h2>Step 7: After Object Removal</h2>
+                    <ul>
+                        <li>Once the object is removed, monitor the person and seek medical help if needed</li>
+                    </ul>
+
+                    <p><strong>Call 108</strong> even if you successfully dislodge the object - the person may need medical attention.</p>
+                `
+            },
+            bleeding: {
+                title: "Severe Bleeding",
+                video: "/static/bleeding.mp4",
+                steps: `
+                    <h1>Severe Bleeding - Step by Step</h1>
+                    <p><strong>Control bleeding immediately to prevent shock and death.</strong></p>
+                    <p><strong>Disclaimer: </strong>This is basic first-aid guidance. Always seek professional medical help.</p>
+
+                    <h2>Step 1: Stay Calm</h2>
+                    <ul>
+                        <li>Stay calm and reassure the injured person</li>
+                    </ul>
+
+                    <h2>Step 2: Apply Direct Pressure</h2>
+                    <ul>
+                        <li>Apply firm, steady pressure directly on wound</li>
+                        <li>Use clean cloth, gauze, or bandage</li>
+                        <li>Do not remove embedded objects</li>
+                        <li>Press around embedded objects, not on them</li>
+                    </ul>
+
+                    <h2>Step 3: Maintain Pressure</h2>
+                    <ul>
+                        <li>Keep pressing on the wound continuously</li>
+                        <li>Do not remove the cloth to check; maintain pressure</li>
+                    </ul>
+
+                    <h2>Step 4: Elevate if Possible</h2>
+                    <ul>
+                        <li>Raise injured area above heart level to help slow bleeding if no fracture suspected</li>
+                        <li>Keep applying pressure while elevating</li>
+                        <li>Don't elevate if it causes more pain</li>
+                    </ul>
+
+                    <h2>Step 5: Apply Tourniquet if Needed</h2>
+                    <ul>
+                        <li>If bleeding is severe and does not stop, apply a tourniquet above the wound (only if necessary)</li>
+                        <li><strong>Tourniquet Means: </strong>A piece of cloth, that is tied tightly around an arm or a leg to stop a cut or an injury from bleeding
+                    </ul>
+
+                    <p><strong>Call 108 immediately</strong> for all severe bleeding. Continue pressure until help arrives.</p>
+                `
+            },
+            snake: {
+                title: "Snake Bite",
+                video: "/static/snake.mp4",
+                steps: `
+                    <h1>Snake Bite - Step by Step</h1>
+                    <p><strong>Stay calm and act quickly. Most snake bites are not fatal if treated properly.</strong></p>
+                    <p><strong>Disclaimer: </strong>Basic first-aid guidance only. Always seek professional medical help immediately.</p>
+
+                    <h2>Step 1: Ensure Safety</h2>
+                    <ul>
+                        <li>Move away from the snake immediately</li>
+                        <li>Do not try to catch or kill the snake</li>
+                        <li>Note snake's appearance for medical team</li>
+                    </ul>
+
+                    <h2>Step 2: Keep Victim Calm</h2>
+                    <ul>
+                        <li>Reassure the person</li>
+                        <li>Have them lie still and calm</li>
+                        <li>Movement spreads venom faster, so minimize walking or moving.</li>
+                    </ul>
+
+                    <h2>Step 3: Position the Bite</h2>
+                    <ul>
+                        <li>Keep bitten area below heart level</li>
+                        <li>Remove tight clothing and jewelry near bite</li>
+                        <li>Swelling may occur rapidly</li>
+                    </ul>
+
+                    <h2>Step 4: Don't Do:</h2>
+                    <ul>
+                        <li>Don't cut the wound</li>
+                        <li>Don't suck out venom</li>
+                        <li>Don't apply ice</li>
+                        <li>Don't use tourniquet</li>
+                        <li>Don't give alcohol or caffeine</li>
+                    </ul>
+
+                    <h2>Step 5: Clean the Wound</h2>
+                    <ul>
+                        <li>Gently clean with water if available</li>
+                        <li>Cover with clean, dry bandage</li>
+                        <li>Don't apply ice or tourniquet</li>
+                    </ul>
+
+                    <h2>Step 6: Monitor and Transport</h2>
+                    <ul>
+                        <li>Watch for signs of shock or allergic reaction</li>
+                        <li>Monitor vital signs: breathing, consciousness, and pulse.</li>
+                        <li>Get to hospital immediately</li>
+                    </ul>
+                    <p><strong>Call 108 immediately</strong> for all snake bites, even if you think it's not venomous.</p>
+                `
+            },
+            burns: {
+                title: "Burns",
+                video: "/static/burns.mp4",
+                steps: `
+                    <h1>Burns - Step by Step</h1>
+                    <p><strong>Cool the burn and protect from infection.</strong></p>
+                    <p><strong>Disclaimer: </strong>Basic first-aid guidance only. Always seek professional medical help.</p>
+
+                    <h2>Step 1: Remove from Source</h2>
+                    <ul>
+                        <li>Remove person from heat source safely</li>
+                        <li>Stop, drop, and roll if clothing is on fire</li>
+                        <li>Remove smoldering clothing and jewelry</li>
+                        <li>Don't remove clothing stuck to burn</li>
+                    </ul>
+
+                    <h2>Step 2: Cool the Burn</h2>
+                    <ul>
+                        <li>Run cool (not cold) water over burn for 10-20 minutes</li>
+                        <li>Use cool wet cloth if running water not available</li>
+                        <li>Don't use ice directly on the skin- it can damage tissue further</li>
+                    </ul>
+
+                    <h2>Step 3: Assess the Burn</h2>
+                    <ul>
+                        <li><strong>1st degree:</strong> Red, painful (like sunburn)</li>
+                        <li><strong>2nd degree:</strong> Blisters, very painful</li>
+                        <li><strong>3rd degree:</strong> White/charred, may not hurt</li>
+                    </ul>
+
+                    <h2>Step 4: Cover the Burn</h2>
+                    <ul>
+                        <li>Use sterile gauze or clean cloth or bandage</li>
+                        <li>Wrap loosely</li>
+                    </ul>
+
+                    <h2>Step 5: Treat for Shock</h2>
+                    <ul>
+                        <li>Elevate burned areas above heart if possible</li>
+                        <li>Cover person with blanket</li>
+                        <li>Give small sips of water if conscious</li>
+                    </ul>
+
+                    <h2>Do not:</h2>
+                        <li>Pop blisters</li>
+                        <li>Use cotton or adhesive bandages on burn</li>
+                        <li>Apply butter, oils, toothpaste, or home remedies on burn</li>
+                    <h2>Seek Immediate Medical Care if:</h2>
+                    <ul>
+                        <li>Burn is larger than 3 inches</li>
+                        <li>Burn is on face, hands, feet, or genitals</li>
+                        <li>Burn goes all the way around a limb</li>
+                        <li>Any 3rd degree burn</li>
+                    </ul>
+
+                    <p><strong>Call 108</strong> for severe burns. If needed get medical help immediately.</p>
+                `
+            },
+            fractures: {
+                title: "Fractures / Injuries",
+                video: "/static/fractures.mp4",
+                steps: `
+                    <h1>Fractures / Injuries - Step by Step</h1>
+                    <p><strong>Immobilize the injury and prevent further damage.</strong></p>
+                    <p><strong>Disclaimer: </strong>Basic first-aid guidance only. Always seek professional medical help.</p>
+
+                    <h2>Step 1: Assess the Situation</h2>
+                    <ul>
+                        <li>Don't move the person unless they're in immediate danger</li>
+                        <li>Look for signs of fracture: deformity, severe pain, inability to move</li>
+                        <li>Check for circulation below the injury</li>
+                    </ul>
+
+                    <h2>Step 2: Control Bleeding</h2>
+                    <ul>
+                        <li>Apply direct pressure around open fractures</li>
+                        <li>Don't push bone back into wound</li>
+                        <li>Cover open wounds with sterile dressing</li>
+                    </ul>
+
+                    <h2>Step 3: Immobilize the Fracture</h2>
+                    <ul>
+                        <li>Support the injured area</li>
+                        <li>Use splints above and below the fracture</li>
+                        <li>Pad the splint to prevent pressure sores</li>
+                        <li>Don't try to straighten broken bones</li>
+                    </ul>
+
+                    <h2>Step 4: Check Circulation</h2>
+                    <ul>
+                        <li>Check pulse below the injury</li>
+                        <li>Look for blue color or coldness</li>
+                        <li>Loosen splint if circulation is cut off</li>
+                    </ul>
+
+                    <h2>Step 5: Treat for Shock</h2>
+                    <ul>
+                        <li>Keep person lying down</li>
+                        <li>Cover to maintain body temperature</li>
+                        <li>Don't give food or water</li>
+                        <li>Monitor breathing and consciousness</li>
+                    </ul>
+
+                    <p><strong>Call 108</strong> for all suspected fractures. Don't give the person anything to eat or drink.</p>
+                `
+            }
+        };
+
+        let currentEmergency = '';
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+
+        // Emergency button handlers
+        document.querySelectorAll('.emergency-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentEmergency = this.dataset.emergency;
+                document.getElementById('emergencyTitle').textContent = emergencyData[currentEmergency].title;
+                document.getElementById('emergencyModal').classList.add('active');
+            });
+        });
+
+        // Modal functions
+        function closeEmergencyModal() {
+            document.getElementById('emergencyModal').classList.remove('active');
+        }
+
+        function watchVideo() {
+            const videoElement = document.getElementById('emergencyVideo');
+            const videoError = document.getElementById('videoError');
+
+            videoError.style.display = 'none';
+            videoElement.src = '';
+            videoElement.load();
+
+            const videoSource = emergencyData[currentEmergency].video;
+            document.getElementById('videoTitle').textContent = emergencyData[currentEmergency].title + ' - Video Tutorial';
+
+            document.getElementById('emergencyModal').classList.remove('active');
+            document.getElementById('videoModal').classList.add('active');
+
+            // Set source after modal is visible
+            setTimeout(() => {
+                videoElement.src = videoSource;
+                videoElement.load();
+
+                // Try to play after load
+                videoElement.addEventListener('loadedmetadata', function() {
+                    console.log('Video metadata loaded');
+                    videoError.style.display = 'none';
+                }, { once: true });
+
+                videoElement.addEventListener('error', function(e) {
+                    console.error('Video error:', e);
+                    videoError.style.display = 'block';
+                    videoError.innerHTML = `
+                        <strong>Video Playback Error</strong><br>
+                        Could not play "${videoSource}"<br>
+                        The file may be in an unsupported format or corrupted.
+                    `;
+                }, { once: true });
+            }, 100);
+        }
+
+        function closeVideoModal() {
+            const videoElement = document.getElementById('emergencyVideo');
+            videoElement.pause();
+            videoElement.currentTime = 0;
+            videoElement.src = '';
+            document.getElementById('videoModal').classList.remove('active');
+            document.getElementById('emergencyModal').classList.add('active');
+        }
+
+        function readSteps() {
+            document.getElementById('stepsTitle').textContent = emergencyData[currentEmergency].title + ' - Instructions';
+            document.getElementById('stepsContent').innerHTML = emergencyData[currentEmergency].steps;
+            document.getElementById('emergencyModal').classList.remove('active');
+            document.getElementById('stepsModal').classList.add('active');
+        }
+
+        function closeStepsModal() {
+            document.getElementById('stepsModal').classList.remove('active');
+            document.getElementById('emergencyModal').classList.add('active');
+        }
+
+        // Chat functionality
+        const chatToggle = document.getElementById('chatToggle');
+        const chatModal = document.getElementById('chatModal');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSendBtn = document.getElementById('chatSendBtn');
+        const chatVoiceBtn = document.getElementById('chatVoiceBtn');
+
+        chatToggle.addEventListener('click', function() {
+            chatModal.classList.add('active');
+        });
+
+        function closeChatModal() {
+            chatModal.classList.remove('active');
+        }
+
+        function addChatMessage(sender, content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+
+            const avatar = sender === 'user' ?
+                '<div class="chat-avatar user-avatar"><i class="fas fa-user"></i></div>' :
+                '<div class="chat-avatar bot-avatar"><i class="fas fa-user-md"></i></div>';
+
+            messageDiv.innerHTML = `
+                ${avatar}
+                <div class="message-content">${content}</div>
+            `;
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addLoadingMessage() {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message bot';
+            messageDiv.innerHTML = `
+                <div class="chat-avatar bot-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="message-content">
+                    <div class="loading-dots">
+                        <div class="loading-dot"></div>
+                        <div class="loading-dot"></div>
+                        <div class="loading-dot"></div>
+                    </div>
+                </div>
+            `;
+            messageDiv.id = 'chatLoadingMessage';
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return messageDiv;
+        }
+
+        function removeLoadingMessage() {
+            const loadingMessage = document.getElementById('chatLoadingMessage');
+            if (loadingMessage) {
+                loadingMessage.remove();
+            }
+        }
+
+        async function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            addChatMessage('user', message);
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+
+            const loadingMessage = addLoadingMessage();
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+                removeLoadingMessage();
+
+                if (data.response) {
+                    addChatMessage('bot', data.response);
+                } else {
+                    addChatMessage('bot', 'No response from server.');
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+                removeLoadingMessage();
+                addChatMessage('bot', 'Server error, please try again.');
+            }
+        }
+
+        // Chat input handlers
+        chatSendBtn.addEventListener('click', sendChatMessage);
+
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendChatMessage();
+            }
+        });
+
+        chatInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        });
+
+        // Voice recording functionality
+        chatVoiceBtn.addEventListener('click', function() {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        });
+
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    audioChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = async () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const audioFile = new File([audioBlob], 'recording.webm', { type: 'audio/webm' });
+                    await processRecordedVoice(audioFile);
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                chatVoiceBtn.classList.add('recording');
+                chatVoiceBtn.innerHTML = '<i class="fas fa-stop"></i>';
+            } catch (error) {
+                console.error('Recording error:', error);
+                addChatMessage('bot', 'Could not access microphone. Please check permissions.');
+            }
+        }
+
+        async function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                isRecording = false;
+                chatVoiceBtn.classList.remove('recording');
+                chatVoiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+            }
+        }
+
+        async function processRecordedVoice(audioFile) {
+            try {
+                const loadingMessage = addLoadingMessage();
+
+                const formData = new FormData();
+                formData.append('voice_file', audioFile);
+
+                const response = await fetch('/voicetranslator', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                removeLoadingMessage();
+
+                if (result.success) {
+                    chatInput.value = result.transcribed_text;
+                    chatInput.focus();
+                } else {
+                    addChatMessage('bot', `Voice processing error: ${result.error}`);
+                }
+            } catch (error) {
+                console.error('Voice processing error:', error);
+                removeLoadingMessage();
+                addChatMessage('bot', 'Failed to process voice. Please try again.');
+            }
+        }
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    if (modal.id === 'videoModal') {
+                        document.getElementById('emergencyVideo').pause();
+                        document.getElementById('emergencyVideo').src = '';
+                    }
+                    if (modal.id !== 'emergencyModal') {
+                        document.getElementById('emergencyModal').classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Close chat modal when clicking outside
+        document.addEventListener('click', function(e) {
+            if (chatModal.classList.contains('active') &&
+                !chatModal.contains(e.target) &&
+                !chatToggle.contains(e.target)) {
+                closeChatModal();
+            }
+        });
+    </script>
+</body>
+</html>
