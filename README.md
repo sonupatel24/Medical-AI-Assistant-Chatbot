@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # Medical Web Chatbot
 
@@ -110,3 +111,6 @@ You can modify the following in `src/helpers.py`:
 This project is licensed under the MIT License - see the LICENSE file for details.
 
 
+=======
+# Medical-AI-Assistant-Chatbot
+>>>>>>> 00d35eb2ddd5bbfe4eb57c7eea6e295f1da08a47
